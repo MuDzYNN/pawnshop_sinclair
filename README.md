@@ -18,7 +18,25 @@ pnpm dev
 
 Nowa zmiana schematu: edytuj `prisma/schema.prisma`, potem `pnpm exec prisma migrate dev --name <opis>`.
 
+Obraz `tools` (migracje i skrypty na produkcji) ma własne zależności w `tools/package.json`. Przy aktualizacji Prismy
+podnieś ją też tam: `cd tools && pnpm install --ignore-workspace`.
+
 ## Deploy
 
-Push na `master` buduje obrazy w GitHub Actions i wdraża je po SSH na serwer (`docker-compose.yml`,
-zmienne w [`.env.example`](.env.example)). Ruch wchodzi przez Cloudflare Tunnel, backupy bazy idą do R2.
+Push na `master` wdraża [Deployer](https://github.com/MuDzYNN/deployer): buduje obrazy na serwerze i uruchamia
+`docker-compose.yml`. Zmienne z [`.env.example`](.env.example) są ustawione w panelu, slug projektu to `pawnshop`.
+Domena `sinclair.mudzyn.xyz` wskazuje na `app:3000`.
+
+Dodanie pracownika na produkcji:
+
+```bash
+docker run --rm --network pawnshop_db \
+  --env-file <(docker inspect pawnshop-tools-1 -f '{{range .Config.Env}}{{println .}}{{end}}') \
+  $(docker inspect pawnshop-tools-1 -f '{{.Config.Image}}') tsx scripts/add-employee.mts <discordId> "Imię Nazwisko" "Właściciel"
+```
+
+Backupy bazy robi Deployer. Odtworzenie pliku z R2 (klucz prywatny age tylko lokalnie):
+
+```bash
+age -d -i key.txt db-YYYYMMDDTHHMMSS.dump.age | docker exec -i pawnshop-db-1 pg_restore -U pawnshop -d pawnshop --clean --if-exists
+```

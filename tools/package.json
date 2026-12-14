@@ -1,0 +1,13 @@
+{
+    "name": "tools",
+    "version": "0.1.0",
+    "private": true,
+    "dependencies": {
+        "@prisma/adapter-pg": "^7.10.1",
+        "@prisma/client": "^7.10.1",
+        "dotenv": "^18.0.9",
+        "prisma": "7.10.1",
+        "tsx": "^4.23.15"
+    },
+    "packageManager": "pnpm@10.6.2"
+}
