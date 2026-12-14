@@ -6,22 +6,22 @@ FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
-# Full source and dev deps, runs migrations and pnpm scripts against the db
-FROM deps AS tools
+# Runs migrations and scripts against the db
+FROM base AS tools
+COPY tools ./
+RUN pnpm install --frozen-lockfile
+ENV PATH=/app/node_modules/.bin:$PATH
+COPY prisma.config.ts ./
+COPY prisma prisma
+COPY scripts scripts
+# Also downloads the migration engine, the db network has no internet access
+RUN prisma generate && prisma version
+CMD ["prisma", "migrate", "deploy"]
+
+FROM deps AS build
 COPY . .
-RUN pnpm exec prisma generate && pnpm exec prisma version
-CMD ["pnpm", "exec", "prisma", "migrate", "deploy"]
-
-FROM tools AS build
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm build
-
-FROM postgres:18-alpine AS backup
-RUN apk add --no-cache age rclone && install -d -o postgres /backups
-COPY --chmod=755 scripts/backup.sh /usr/local/bin/backup.sh
-USER postgres
-ENV HOME=/tmp
-CMD ["backup.sh"]
+RUN pnpm exec prisma generate && pnpm build
 
 FROM node:24-alpine AS app
 RUN apk add --no-cache libc6-compat
