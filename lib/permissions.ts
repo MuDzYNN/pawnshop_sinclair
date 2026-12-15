@@ -53,6 +53,22 @@ export const permissions: {
 			"Zmiana przedmiotów w sprzedażach PostOP i ich całkowite usuwanie",
 	},
 	{
+		value: "CREATE_EXCHANGES",
+		label: "Kantor",
+		description: "Skup walut od klientów i ich dalsza sprzedaż",
+	},
+	{
+		value: "VIEW_EXCHANGES",
+		label: "Wszystkie wymiany",
+		description:
+			"Podgląd wymian walut wszystkich pracowników, nie tylko własnych",
+	},
+	{
+		value: "MANAGE_CURRENCIES",
+		label: "Zarządzanie walutami",
+		description: "Dodawanie walut, zmiana ich kursów i procentów",
+	},
+	{
 		value: "MANAGE_ITEMS",
 		label: "Zarządzanie cennikiem",
 		description:

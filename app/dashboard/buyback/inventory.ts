@@ -1,9 +1,18 @@
 import type { ItemsData } from "@/app/dashboard/items/data";
 
-type Item = ItemsData["items"][number];
+// Price list item or currency
+export type Countable = { id: string; name: string; note?: string };
 
-export type InventoryEntry = { name: string; quantity: number } & (
-	| { status: "added"; item: Item }
+export type InventoryData<T extends Countable> = { items: T[] } & Pick<
+	ItemsData,
+	"aliases" | "ignored"
+>;
+
+export type InventoryEntry<T extends Countable> = {
+	name: string;
+	quantity: number;
+} & (
+	| { status: "added"; item: T }
 	| { status: "ambiguous"; matches: number }
 	| { status: "ignored" }
 	| { status: "unknown" }
@@ -19,13 +28,9 @@ export const inventoryName = (line: string) =>
 	line.trim().match(LINE)?.[1] ?? "";
 
 // Aliases win over item names, a name shared by several items is left to the employee
-export function readInventory(
+export function readInventory<T extends Countable>(
 	text: string,
-	{
-		items,
-		aliases,
-		ignored,
-	}: Pick<ItemsData, "items" | "aliases" | "ignored">,
+	{ items, aliases, ignored }: InventoryData<T>,
 ) {
 	const rows = text
 		.split("\n")
@@ -43,7 +48,7 @@ export function readInventory(
 	}
 
 	const entries = [...lines.entries()].map(
-		([name, entry]): InventoryEntry => {
+		([name, entry]): InventoryEntry<T> => {
 			const alias = aliases.find((alias) => key(alias.name) === name);
 			const matches = alias
 				? items.filter((item) => item.id === alias.itemId)

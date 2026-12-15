@@ -91,6 +91,9 @@ enum Permission {
     VIEW_RESTRICTED_ITEMS
     MANAGE_CLIENTS
     USE_CLIENTS
+    CREATE_EXCHANGES
+    VIEW_EXCHANGES
+    MANAGE_CURRENCIES
 }
 
 model Rank {
@@ -119,6 +122,7 @@ model Employee {
     sales         Sale[]        @relation("SaleEmployee")
     settled       Sale[]        @relation("SaleSettledBy")
     clientEntries ClientEntry[]
+    exchanges     Exchange[]
     auditLogs     AuditLog[]
     createdAt     DateTime      @default(now())
     updatedAt     DateTime      @updatedAt
@@ -306,6 +310,69 @@ model ClientEntry {
     @@map("client_entry")
 }
 
+// Currency item bought from clients and sold on at a percent of its dollar rate
+model Currency {
+    id          String         @id @default(cuid())
+    // Item name in the inventory
+    name        String         @unique
+    // units of the currency are worth rate whole dollars, e.g. 7000 for 1000
+    units       Int
+    rate        Int
+    // Percent of the rate paid to the client and taken on resale
+    buyPercent  Float
+    sellPercent Float
+    lines       ExchangeLine[]
+    createdAt   DateTime       @default(now())
+    updatedAt   DateTime       @updatedAt
+
+    @@map("currency")
+}
+
+enum ExchangeType {
+    BUY
+    SELL
+}
+
+model Exchange {
+    id         String         @id @default(cuid())
+    number     String         @unique
+    employeeId String
+    employee   Employee       @relation(fields: [employeeId], references: [id])
+    type       ExchangeType
+    // Whole dollars paid to the client or received on resale
+    value      Int
+    // Resale value less the payout, 0 for resales
+    profit     Int            @default(0)
+    lines      ExchangeLine[]
+    createdAt  DateTime       @default(now())
+
+    @@index([employeeId])
+    @@index([createdAt])
+    @@index([type])
+    @@index([value])
+    @@map("exchange")
+}
+
+model ExchangeLine {
+    id         String    @id @default(cuid())
+    exchangeId String
+    exchange   Exchange  @relation(fields: [exchangeId], references: [id], onDelete: Cascade)
+    currencyId String?
+    currency   Currency? @relation(fields: [currencyId], references: [id], onDelete: SetNull)
+    // Currency name, rate and applied percent as of the exchange
+    name       String
+    amount     Int
+    units      Int
+    rate       Int
+    percent    Float
+    // Whole dollars for the line
+    value      Int
+
+    @@index([exchangeId])
+    @@index([currencyId])
+    @@map("exchange_line")
+}
+
 enum WebhookEvent {
     CONTACT
     BUYBACK
@@ -352,6 +419,11 @@ enum AuditAction {
     CLIENT_RESTORED
     CLIENT_DEPOSIT
     CLIENT_ADJUSTED
+    CURRENCY_CREATED
+    CURRENCY_UPDATED
+    CURRENCY_DELETED
+    EXCHANGE_BOUGHT
+    EXCHANGE_SOLD
     LOGIN
     LOGIN_DENIED
 }

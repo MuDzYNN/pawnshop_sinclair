@@ -64,6 +64,17 @@ export const errorMessages = {
 	SALE_SETTLED_LOCKED:
 		"Rozliczonej sprzedaży nie można edytować, najpierw cofnij rozliczenie",
 
+	CURRENCIES_FORBIDDEN: "Brak uprawnień do zarządzania walutami",
+	CURRENCY_NAME_REQUIRED: "Podaj nazwę waluty",
+	CURRENCY_NAME_TOO_LONG: "Maksymalnie 80 znaków",
+	CURRENCY_NAME_TAKEN: "Waluta o tej nazwie już istnieje",
+	RATE_INVALID: "Podaj liczbę całkowitą większą od zera",
+	PERCENT_INVALID: "Procent musi być od 0 do 100",
+	EXCHANGES_FORBIDDEN: "Brak uprawnień do kantoru",
+	EXCHANGE_INVALID: "Nieprawidłowa wymiana, sprawdź ilości",
+	RATES_CHANGED:
+		"Kursy walut zmieniły się w międzyczasie, sprawdź wymianę jeszcze raz",
+
 	WEBHOOKS_FORBIDDEN: "Brak uprawnień do zarządzania webhookami",
 	WEBHOOK_URL_INVALID:
 		"Podaj adres webhooka Discorda (https://discord.com/api/webhooks/…)",

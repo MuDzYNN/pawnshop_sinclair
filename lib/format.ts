@@ -6,6 +6,11 @@ export function formatPrice(price: number) {
 	return `${new Intl.NumberFormat("pl-PL").format(price)} $`;
 }
 
+// Currency units without the dollar sign, e.g. "14 000"
+export function formatAmount(amount: number) {
+	return new Intl.NumberFormat("pl-PL").format(amount);
+}
+
 // Fixed time zone so server and browser render the same text
 const dateFormat = new Intl.DateTimeFormat("pl-PL", {
 	dateStyle: "short",

@@ -10,9 +10,10 @@ import { useState, type ClipboardEvent } from "react";
 import { toast } from "sonner";
 import {
 	readInventory,
+	type Countable,
+	type InventoryData,
 	type InventoryEntry,
 } from "@/app/dashboard/buyback/inventory";
-import type { ItemsData } from "@/app/dashboard/items/data";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -23,14 +24,22 @@ import {
 } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 
-type Props = {
-	data: Pick<ItemsData, "items" | "aliases" | "ignored">;
+type Props<T extends Countable> = {
+	data: InventoryData<T>;
 	onImport: (quantities: Record<string, number>) => void;
+	placeholder?: string;
+	// Warning when nothing in the paste was counted
+	nothingFound?: string;
 };
 
-export function InventoryImport({ data, onImport }: Props) {
+export function InventoryImport<T extends Countable>({
+	data,
+	onImport,
+	placeholder = "Wklej ekwipunek z gry, np. Kolekcja monet x2",
+	nothingFound = "Żaden przedmiot z ekwipunku nie jest w cenniku",
+}: Props<T>) {
 	const [text, setText] = useState("");
-	const [report, setReport] = useState<InventoryEntry[] | null>(null);
+	const [report, setReport] = useState<InventoryEntry<T>[] | null>(null);
 
 	const added = report?.filter((entry) => entry.status === "added") ?? [];
 	const ambiguous =
@@ -48,8 +57,7 @@ export function InventoryImport({ data, onImport }: Props) {
 		}
 		onImport(quantities);
 		setReport(entries);
-		if (!Object.keys(quantities).length)
-			toast.warning("Żaden przedmiot z ekwipunku nie jest w cenniku");
+		if (!Object.keys(quantities).length) toast.warning(nothingFound);
 	}
 
 	// Pasted text is counted together with what is already in the box
@@ -84,7 +92,7 @@ export function InventoryImport({ data, onImport }: Props) {
 				<div className="flex items-start gap-2">
 					<Textarea
 						aria-label="Ekwipunek"
-						placeholder="Wklej ekwipunek z gry, np. Kolekcja monet x2"
+						placeholder={placeholder}
 						className="max-h-96 min-h-9"
 						value={text}
 						onChange={(e) => setText(e.target.value)}

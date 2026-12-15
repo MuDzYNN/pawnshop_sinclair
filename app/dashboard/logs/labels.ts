@@ -34,6 +34,11 @@ export const actionLabels: Record<AuditAction, string> = {
 	CLIENT_RESTORED: "Przywrócono klienta",
 	CLIENT_DEPOSIT: "Wpłata klienta",
 	CLIENT_ADJUSTED: "Korekta salda klienta",
+	CURRENCY_CREATED: "Dodano walutę",
+	CURRENCY_UPDATED: "Edytowano walutę",
+	CURRENCY_DELETED: "Usunięto walutę",
+	EXCHANGE_BOUGHT: "Skup walut",
+	EXCHANGE_SOLD: "Sprzedaż walut",
 	LOGIN: "Logowanie",
 	LOGIN_DENIED: "Odrzucone logowanie",
 };
@@ -72,6 +77,16 @@ export const categories = {
 			"CLIENT_RESTORED",
 			"CLIENT_DEPOSIT",
 			"CLIENT_ADJUSTED",
+		],
+	},
+	exchange: {
+		label: "Kantor",
+		actions: [
+			"CURRENCY_CREATED",
+			"CURRENCY_UPDATED",
+			"CURRENCY_DELETED",
+			"EXCHANGE_BOUGHT",
+			"EXCHANGE_SOLD",
 		],
 	},
 	employees: {
@@ -128,6 +143,11 @@ const fieldLabels: Record<string, string> = {
 	deposit: "Wpłacona gotówka",
 	commission: "Prowizja",
 	commissionPercent: "Prowizja (%)",
+	currencies: "Waluty",
+	units: "Ilość waluty",
+	rate: "Kurs ($)",
+	buyPercent: "Dla klienta (%)",
+	sellPercent: "Przy sprzedaży (%)",
 };
 
 const priceFields = new Set([

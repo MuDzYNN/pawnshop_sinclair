@@ -1,8 +1,11 @@
 "use client";
 
 import {
+	ArrowLeftRightIcon,
+	CoinsIcon,
 	ContactIcon,
 	EyeOffIcon,
+	HistoryIcon,
 	HandCoinsIcon,
 	Link2Icon,
 	LayoutDashboardIcon,
@@ -79,6 +82,23 @@ const navGroups: { label?: string; items: NavItem[] }[] = [
 				url: "/dashboard/sales",
 				icon: PackageCheckIcon,
 			},
+		],
+	},
+	{
+		label: "Kantor",
+		items: [
+			{
+				title: "Wymiana walut",
+				url: "/dashboard/exchange",
+				icon: ArrowLeftRightIcon,
+				permission: "CREATE_EXCHANGES",
+			},
+			{
+				title: "Historia wymian",
+				url: "/dashboard/exchanges",
+				icon: HistoryIcon,
+			},
+			{ title: "Waluty", url: "/dashboard/currencies", icon: CoinsIcon },
 		],
 	},
 	{

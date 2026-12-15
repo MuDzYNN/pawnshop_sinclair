@@ -12,6 +12,8 @@ export const keys = {
 	sales: "/api/dashboard/sales",
 	overview: "/api/dashboard/overview",
 	clients: "/api/dashboard/clients",
+	currencies: "/api/dashboard/currencies",
+	exchanges: "/api/dashboard/exchanges",
 } as const;
 
 // Rank changes also affect the employee list
@@ -24,6 +26,8 @@ const isBuybacksKey = (key: unknown) =>
 	typeof key === "string" && key.startsWith(keys.buybacks);
 const isSalesKey = (key: unknown) =>
 	typeof key === "string" && key.startsWith(keys.sales);
+const isExchangesKey = (key: unknown) =>
+	typeof key === "string" && key.startsWith(keys.exchanges);
 
 // Other open tabs refresh right away instead of on focus
 const channel =
@@ -31,6 +35,7 @@ const channel =
 channel?.addEventListener("message", (event) => {
 	if (event.data === "buybacks") mutate(isBuybacksKey);
 	if (event.data === "sales") mutate(isSalesKey);
+	if (event.data === "exchanges") mutate(isExchangesKey);
 });
 
 export function revalidateBuybacks() {
@@ -41,6 +46,11 @@ export function revalidateBuybacks() {
 export function revalidateSales() {
 	channel?.postMessage("sales");
 	return mutate(isSalesKey);
+}
+
+export function revalidateExchanges() {
+	channel?.postMessage("exchanges");
+	return mutate(isExchangesKey);
 }
 
 // Client list and each client's history
