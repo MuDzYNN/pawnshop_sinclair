@@ -2,6 +2,7 @@
 
 import useSWR from "swr";
 import { Row } from "@/app/dashboard/buyback/buyback-summary";
+import { formatBonus } from "@/app/dashboard/buyback/totals";
 import type {
 	ClientEntriesData,
 	ClientsData,
@@ -51,6 +52,17 @@ export function ClientDetails({
 								value={formatPrice(client.balance)}
 								className="text-base font-semibold tabular-nums"
 							/>
+							{(client.bonusPercent > 0 || client.bonusAmount > 0) && (
+								<Row
+									label="Bonus przy skupie"
+									value={formatBonus(
+										client.bonusPercent,
+										client.bonusAmount,
+										formatPrice,
+									)}
+									className="text-sm tabular-nums"
+								/>
+							)}
 							<Separator />
 							<History clientId={client.id} />
 						</div>

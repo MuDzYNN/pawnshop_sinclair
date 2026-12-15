@@ -13,6 +13,8 @@ export async function getClientsData() {
 			phone: true,
 			notes: true,
 			balance: true,
+			bonusPercent: true,
+			bonusAmount: true,
 			archived: true,
 		},
 	});

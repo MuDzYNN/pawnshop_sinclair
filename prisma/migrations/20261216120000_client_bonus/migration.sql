@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "client" ADD COLUMN     "bonusAmount" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "bonusPercent" DOUBLE PRECISION NOT NULL DEFAULT 0;

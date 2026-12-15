@@ -143,6 +143,8 @@ const fieldLabels: Record<string, string> = {
 	deposit: "Wpłacona gotówka",
 	commission: "Prowizja",
 	commissionPercent: "Prowizja (%)",
+	bonusPercent: "Bonus (%)",
+	bonusAmount: "Bonus ($)",
 	currencies: "Waluty",
 	units: "Ilość waluty",
 	rate: "Kurs ($)",
@@ -162,6 +164,7 @@ const priceFields = new Set([
 	"amount",
 	"deposit",
 	"commission",
+	"bonusAmount",
 ]);
 
 const saleStatuses: Record<string, string> = {

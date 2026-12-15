@@ -59,7 +59,13 @@ export type Line = {
 	quantity: number;
 };
 
-type Client = { id: string; name: string; balance: number };
+type Client = {
+	id: string;
+	name: string;
+	balance: number;
+	bonusPercent: number;
+	bonusAmount: number;
+};
 
 type Props = {
 	lines: Line[];
@@ -95,6 +101,15 @@ export function BuybackSummary({ lines, clients, onRemove, onClear }: Props) {
 	const total = payout + balancePayout;
 	const [confirmOpen, setConfirmOpen] = useState(false);
 	const [pending, startTransition] = useTransition();
+
+	// Picking a client fills in their default bonus
+	function selectClient(client: Client | null) {
+		setClientId(client?.id ?? "");
+		setPercentInput(
+			client?.bonusPercent ? String(client.bonusPercent) : "",
+		);
+		setAmountInput(client?.bonusAmount ? String(client.bonusAmount) : "");
+	}
 
 	function clear() {
 		onClear();
@@ -255,7 +270,7 @@ export function BuybackSummary({ lines, clients, onRemove, onClear }: Props) {
 								<Button
 									variant="ghost"
 									size="icon-sm"
-									onClick={() => setClientId("")}
+									onClick={() => selectClient(null)}
 								>
 									<XIcon />
 									<span className="sr-only">Bez klienta</span>
@@ -264,9 +279,7 @@ export function BuybackSummary({ lines, clients, onRemove, onClear }: Props) {
 							<Combobox
 								items={clients}
 								value={client ?? null}
-								onValueChange={(client) =>
-									setClientId(client?.id ?? "")
-								}
+								onValueChange={selectClient}
 								itemToStringLabel={(client) => client.name}
 								isItemEqualToValue={(a, b) => a.id === b.id}
 							>

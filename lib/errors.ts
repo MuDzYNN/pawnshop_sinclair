@@ -53,6 +53,7 @@ export const errorMessages = {
 	CLIENT_NOT_FOUND: "Nie znaleziono klienta albo jest zarchiwizowany",
 	AMOUNT_INVALID: "Podaj kwotę w pełnych dolarach",
 	COMMISSION_INVALID: "Prowizja musi być od 0 do 100%",
+	BONUS_INVALID: "Bonus musi być od 0 do 100%",
 	ADJUSTMENT_NOTE_REQUIRED: "Podaj powód korekty",
 	BALANCE_TOO_LOW: "Klient nie ma tyle na saldzie",
 

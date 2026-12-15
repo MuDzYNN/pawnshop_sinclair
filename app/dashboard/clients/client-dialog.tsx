@@ -27,11 +27,23 @@ import {
 	FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupInput,
+} from "@/components/ui/input-group";
 import { Textarea } from "@/components/ui/textarea";
 import { errorMessages } from "@/lib/errors";
 import { revalidateClients } from "@/lib/swr";
 
-type Client = { id: string; name: string; phone: string; notes: string };
+type Client = {
+	id: string;
+	name: string;
+	phone: string;
+	notes: string;
+	bonusPercent: number;
+	bonusAmount: number;
+};
 
 type Props = {
 	client?: Client;
@@ -121,6 +133,57 @@ function ClientForm({
 						{errors?.phone && errorMessages[errors.phone[0]]}
 					</FieldError>
 				</Field>
+				<div className="grid grid-cols-2 gap-4">
+					<Field data-invalid={!!errors?.bonusPercent}>
+						<FieldLabel htmlFor="bonusPercent">
+							Bonus przy skupie
+						</FieldLabel>
+						<InputGroup>
+							<InputGroupInput
+								id="bonusPercent"
+								name="bonusPercent"
+								type="number"
+								min={0}
+								max={100}
+								step="any"
+								inputMode="decimal"
+								placeholder="0"
+								className="tabular-nums"
+								defaultValue={client?.bonusPercent || ""}
+								aria-invalid={!!errors?.bonusPercent}
+							/>
+							<InputGroupAddon align="inline-end">%</InputGroupAddon>
+						</InputGroup>
+						<FieldError>
+							{errors?.bonusPercent &&
+								errorMessages[errors.bonusPercent[0]]}
+						</FieldError>
+					</Field>
+					<Field data-invalid={!!errors?.bonusAmount}>
+						<FieldLabel htmlFor="bonusAmount">
+							Bonus kwotowy
+						</FieldLabel>
+						<InputGroup>
+							<InputGroupInput
+								id="bonusAmount"
+								name="bonusAmount"
+								type="number"
+								min={0}
+								step={1}
+								inputMode="numeric"
+								placeholder="0"
+								className="tabular-nums"
+								defaultValue={client?.bonusAmount || ""}
+								aria-invalid={!!errors?.bonusAmount}
+							/>
+							<InputGroupAddon align="inline-end">$</InputGroupAddon>
+						</InputGroup>
+						<FieldError>
+							{errors?.bonusAmount &&
+								errorMessages[errors.bonusAmount[0]]}
+						</FieldError>
+					</Field>
+				</div>
 				<Field data-invalid={!!errors?.notes}>
 					<FieldLabel htmlFor="notes">Notatki</FieldLabel>
 					<Textarea

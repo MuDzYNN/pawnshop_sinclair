@@ -17,6 +17,8 @@ export type FormState = {
 			| "name"
 			| "phone"
 			| "notes"
+			| "bonusPercent"
+			| "bonusAmount"
 			| "deposit"
 			| "commissionPercent"
 			| "amount"
@@ -37,6 +39,15 @@ const clientSchema = z.object({
 		.max(80, "CLIENT_NAME_TOO_LONG"),
 	phone: z.string().trim().max(20, "CLIENT_PHONE_TOO_LONG"),
 	notes: z.string().trim().max(1000, "CLIENT_NOTES_TOO_LONG"),
+	bonusPercent: z.coerce
+		.number()
+		.min(0, "BONUS_INVALID")
+		.max(100, "BONUS_INVALID"),
+	bonusAmount: z.coerce
+		.number()
+		.int("AMOUNT_INVALID")
+		.min(0, "AMOUNT_INVALID")
+		.max(MAX_AMOUNT, "AMOUNT_INVALID"),
 });
 
 const depositSchema = z.object({
@@ -98,7 +109,13 @@ export async function saveClient(
 		? await prisma.client.update({ where: { id }, data })
 		: await prisma.client.create({ data });
 
-	const changes = diff(before, client, ["name", "phone", "notes"]);
+	const changes = diff(before, client, [
+		"name",
+		"phone",
+		"notes",
+		"bonusPercent",
+		"bonusAmount",
+	]);
 	if (Object.keys(changes).length) {
 		await audit(actor, [
 			{

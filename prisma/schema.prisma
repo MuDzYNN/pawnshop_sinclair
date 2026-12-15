@@ -265,16 +265,19 @@ model SaleLine {
 }
 
 model Client {
-    id        String        @id @default(cuid())
-    name      String
-    phone     String        @default("")
-    notes     String        @default("")
+    id           String        @id @default(cuid())
+    name         String
+    phone        String        @default("")
+    notes        String        @default("")
     // Whole dollars still owed to the client
-    balance   Int           @default(0)
-    archived  Boolean       @default(false)
-    entries   ClientEntry[]
-    createdAt DateTime      @default(now())
-    updatedAt DateTime      @updatedAt
+    balance      Int           @default(0)
+    // Default buyback bonus, percent plus whole dollars
+    bonusPercent Float         @default(0)
+    bonusAmount  Int           @default(0)
+    archived     Boolean       @default(false)
+    entries      ClientEntry[]
+    createdAt    DateTime      @default(now())
+    updatedAt    DateTime      @updatedAt
 
     @@index([name])
     @@map("client")
